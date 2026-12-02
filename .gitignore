@@ -1,0 +1,21 @@
+# Android / Gradle
+.gradle/
+build/
+.idea/
+local.properties
+*.iml
+captures/
+
+# Llaves de firma (nunca subir)
+*.jks
+*.keystore
+
+# Microservicios (Maven + base H2 local)
+target/
+data/
+*.mv.db
+*.trace.db
+
+# Varios
+.DS_Store
+*.zip
