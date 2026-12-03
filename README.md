@@ -66,4 +66,4 @@ Cada evaluación vive en su propia carpeta, con sus instrucciones para abrirla y
 
 - Cada evaluación se trabajó en su propia carpeta y los cambios se integraron con Pull Requests.
 - Los mensajes de commit siguen el estilo `tipo(ámbito): descripción` (`feat`, `fix`, `test`, `docs`, `chore`).
-- Las llaves de firma (`*.jks`, `*.keystore`) y las carpetas generadas (`build`, `target`) **no se suben** al repositorio.
+- Las carpetas generadas (`build`, `target`) no se suben. La llave de firma de la Evaluación 3 sí se incluye, porque la pauta la exige junto al APK firmado.
