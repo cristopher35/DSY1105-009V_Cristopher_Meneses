@@ -119,7 +119,7 @@ Las instrucciones para recrear la llave también están en `keystore/LEEME.txt`.
 - **APK firmado**: `apk/CIMUCM-release.apk`
 - **Llave generada**: `keystore/cimucm-release.jks`
 
-_(Agregar aquí las capturas: `docs/img/apk-firmado.png` y `docs/img/jks.png`)_
+Evidencia: verificación de la firma del APK con apksigner y listado de la llave con keytool.
 
 ![APK firmado](docs/img/apk-firmado.png)
 ![Llave .jks](docs/img/jks.png)
