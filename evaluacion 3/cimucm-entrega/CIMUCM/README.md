@@ -12,9 +12,9 @@
 
 | Integrante | Responsabilidades principales |
 |---|---|
-| Cristopher Meneses | _(completar)_ |
-| Joaquín Sandoval | _(completar)_ |
-| Nicolás Vera | _(completar)_ |
+| Cristopher Meneses | Microservicios Spring Boot (`proyectos-service`, `contactos-service`), app Android (Retrofit, repositorios, ViewModels, pantallas, integración Crossref), pruebas unitarias, llave `.jks` y APK firmado |
+| Joaquín Sandoval | Capturas de evidencia y revisión del README; video individual (Parcial 5) |
+| Nicolás Vera | Pruebas del CRUD completo en el emulador con los microservicios y entrega del código fuente en el AVA; video individual (Parcial 5) |
 
 ## 3. Funcionalidades
 
@@ -142,4 +142,4 @@ keystore/  apk/  docs/       Llave de firma, APK y evidencias
 ## Planificación y trabajo en equipo
 Repositorio: https://github.com/cristopher35/DSY1105-009V_Cristopher_Meneses (carpeta `evaluacion 3`).
 
-Tablero de Trello: _(pegar enlace al tablero, con acceso para el docente)_. Ver `docs/TRELLO.md` para la organización de tareas.
+Tablero de Trello: https://trello.com/b/CO0x9XwT/cimucm-evaluacion-4 (el docente fue invitado al tablero). Ver `docs/TRELLO.md` para la organización de tareas.
