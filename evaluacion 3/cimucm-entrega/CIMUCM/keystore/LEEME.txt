@@ -1,0 +1,34 @@
+LLAVE DE FIRMA DEL APK (keystore)
+=================================
+
+Esta carpeta guarda la llave con la que se firma el APK de release de CIMUCM.
+El archivo de la llave (cimucm-release.jks) NO se sube a GitHub: el .gitignore
+lo bloquea a proposito. Este texto explica como recrearlo si se pierde.
+
+Datos de la llave
+  Archivo:     keystore/cimucm-release.jks
+  Alias:       cimucm
+  Algoritmo:   RSA 2048, validez 10.000 dias
+  Titular:     CN=Cristopher Meneses, OU=DSY1105, O=Duoc UC, L=Santiago, C=CL
+  Contrasena:  la de ejemplo que ya esta escrita en app/build.gradle.kts
+               (solo para este trabajo de curso; en un proyecto real va en
+               variables de entorno o en un archivo local fuera del repositorio)
+
+Como recrear la llave (PowerShell, desde la carpeta CIMUCM)
+
+  & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore keystore/cimucm-release.jks -alias cimucm -keyalg RSA -keysize 2048 -validity 10000 -storepass <contrasena> -keypass <contrasena> -dname "CN=Cristopher Meneses, OU=DSY1105, O=Duoc UC, L=Santiago, C=CL"
+
+Como generar el APK firmado
+
+  $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+  .\gradlew assembleRelease
+  Copy-Item app\build\outputs\apk\release\app-release.apk apk\CIMUCM-release.apk
+
+  Si Gradle genera app-release-unsigned.apk, es que no encontro el .jks.
+
+Como comprobar la firma
+
+  $a = Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools" | Sort-Object Name | Select-Object -Last 1
+  & "$($a.FullName)\apksigner.bat" verify --print-certs apk\CIMUCM-release.apk
+
+Importante: no subir nunca el .jks a un repositorio publico.
