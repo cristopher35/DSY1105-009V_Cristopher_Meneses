@@ -65,7 +65,7 @@ Ambos validan los datos (respuesta `400` con el detalle de cada campo inválido)
 - JDK 17 y Maven (o un IDE con soporte Maven, como IntelliJ IDEA)
 
 ### 1) Levantar los microservicios
-Desde la carpeta `backend/`, en dos terminales:
+Desde la carpeta `evaluacion 3/cimucm-entrega/CIMUCM`, en dos terminales:
 
 ```bash
 cd backend/proyectos-service
@@ -78,7 +78,7 @@ mvn spring-boot:run        # http://localhost:8082/api/contactos
 También se pueden ejecutar `ProyectosApplication` y `ContactosApplication` desde el IDE. `proyectos-service` carga 3 proyectos de ejemplo la primera vez.
 
 ### 2) Ejecutar la app
-1. Abrir la carpeta raíz del repositorio en Android Studio y esperar el sync de Gradle.
+1. Abrir en Android Studio la carpeta `evaluacion 3/cimucm-entrega/CIMUCM` (la que contiene `settings.gradle.kts`) y esperar el sync de Gradle.
 2. Con los microservicios encendidos, ejecutar la app en un **emulador** (accede al PC con `10.0.2.2`, ya configurado en `ConfigRed.kt`).
 3. En un **celular físico**: conectarlo a la misma red Wi-Fi del PC y cambiar `HOST` en `app/src/main/java/com/example/cimucm/data/remote/ConfigRed.kt` por la IP local del PC (por ejemplo `http://192.168.1.50`).
 
@@ -91,17 +91,27 @@ Cubren los ViewModels, los repositorios (con MockK), los mapeos de datos, el man
 ## 6. Captura del APK firmado y .jks
 
 ### Cómo generar el APK firmado
-1. Crear la llave (una sola vez), desde la raíz del repositorio:
-   ```bash
-   keytool -genkeypair -v -keystore keystore/cimucm-release.jks -alias cimucm -keyalg RSA -keysize 2048 -validity 10000 -storepass cimucm2026 -keypass cimucm2026 -dname "CN=CIMUCM, OU=DSY1105, O=Duoc UC, L=Santiago, C=CL"
+1. Crear la llave (una sola vez), desde la carpeta `CIMUCM` (PowerShell, con el `keytool` incluido en Android Studio):
+   ```powershell
+   & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore keystore/cimucm-release.jks -alias cimucm -keyalg RSA -keysize 2048 -validity 10000 -storepass cimucm2026 -keypass cimucm2026 -dname "CN=Cristopher Meneses, OU=DSY1105, O=Duoc UC, L=Santiago, C=CL"
    ```
    (o desde Android Studio: *Build → Generate Signed App Bundle / APK → APK → Create new...*, con ruta `keystore/cimucm-release.jks`, alias `cimucm` y clave `cimucm2026`).
 2. La configuración de firma ya está en `app/build.gradle.kts` (`signingConfigs`).
-3. Generar el APK en modo release:
-   ```bash
-   ./gradlew assembleRelease
+3. Generar el APK en modo release (si la terminal no encuentra Java, usar el de Android Studio):
+   ```powershell
+   $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+   .\gradlew assembleRelease
+   Copy-Item app\build\outputs\apk\release\app-release.apk apk\CIMUCM-release.apk
    ```
-   Resultado: `app/build/outputs/apk/release/app-release.apk` (copia en `apk/`).
+   Resultado: `app/build/outputs/apk/release/app-release.apk`, copiado como `apk/CIMUCM-release.apk`.
+4. Comprobar la firma del APK:
+   ```powershell
+   $a = Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools" | Sort-Object Name | Select-Object -Last 1
+   & "$($a.FullName)\apksigner.bat" verify --print-certs apk\CIMUCM-release.apk
+   ```
+   Debe mostrar `Signer #1 certificate DN: CN=Cristopher Meneses, OU=DSY1105, O=Duoc UC, L=Santiago, C=CL`.
+
+Las instrucciones para recrear la llave también están en `keystore/LEEME.txt`.
 
 > La llave usa una contraseña de ejemplo y se incluye en el repositorio solo porque la pauta lo exige para esta evaluación. En un proyecto real nunca se sube un `.jks` ni sus claves.
 
