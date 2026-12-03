@@ -2,8 +2,9 @@ LLAVE DE FIRMA DEL APK (keystore)
 =================================
 
 Esta carpeta guarda la llave con la que se firma el APK de release de CIMUCM.
-El archivo de la llave (cimucm-release.jks) NO se sube a GitHub: el .gitignore
-lo bloquea a proposito. Este texto explica como recrearlo si se pierde.
+El archivo de la llave (cimucm-release.jks) se incluye en el repositorio porque
+la pauta de la Evaluacion Parcial 4 pide dejar el APK firmado y su llave
+funcionales en el repositorio. Este texto explica como recrearla si se pierde.
 
 Datos de la llave
   Archivo:     keystore/cimucm-release.jks
@@ -31,4 +32,5 @@ Como comprobar la firma
   $a = Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools" | Sort-Object Name | Select-Object -Last 1
   & "$($a.FullName)\apksigner.bat" verify --print-certs apk\CIMUCM-release.apk
 
-Importante: no subir nunca el .jks a un repositorio publico.
+Importante: la contrasena de esta llave es solo de ejemplo y la llave se publica unicamente
+por exigencia de la evaluacion. En un proyecto real el .jks y sus claves nunca se suben.
